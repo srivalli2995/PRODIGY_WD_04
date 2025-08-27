@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Srivalli Yaraguti | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1220;           /* page background */
+      --surface:#0f172a;      /* cards/nav */
+      --surface-2:#111827;    /* deeper cards */
+      --text:#e5e7eb;         /* base text */
+      --muted:#9ca3af;        /* secondary text */
+      --brand:#60a5fa;        /* accent */
+      --brand-2:#a78bfa;      /* secondary accent */
+      --ring: 0 0 0 3px rgba(96,165,250,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:radial-gradient(1200px 600px at 80% -10%, rgba(96,165,250,.15), transparent 60%), radial-gradient(800px 500px at -10% 10%, rgba(167,139,250,.12), transparent 60%), var(--bg); color:var(--text); font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1080px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;backdrop-filter:saturate(160%) blur(8px); background:rgba(15,23,42,.65); border-bottom:1px solid rgba(148,163,184,.12); z-index:50}
+    .nav{display:flex;align-items:center;justify-content:space-between; padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.4px}
+    .logo{width:36px;height:36px; border-radius:10px; background:linear-gradient(135deg,var(--brand),var(--brand-2)); display:grid; place-items:center; box-shadow:0 10px 25px rgba(96,165,250,.25)}
+    .logo span{font-size:18px; font-weight:800; color:#0b1220}
+    .nav ul{display:flex;gap:18px; list-style:none; padding:0;margin:0}
+    .nav a{padding:8px 12px; border-radius:10px; color:var(--muted)}
+    .nav a:hover{background:rgba(148,163,184,.12); color:var(--text)}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns:1.2fr .9fr; gap:40px; padding:64px 0 32px; align-items:center}
+    .title{font-size:40px; line-height:1.15; margin:0 0 16px}
+    .title .accent{background:linear-gradient(135deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .subtitle{color:var(--muted); font-size:18px; margin:0 0 22px}
+    .cta{display:flex; gap:14px; flex-wrap:wrap}
+    .btn{padding:12px 16px; border-radius:12px; border:1px solid rgba(148,163,184,.18); background:linear-gradient(180deg, rgba(17,24,39,.8), rgba(15,23,42,.8)); color:var(--text); font-weight:600}
+    .btn:hover{box-shadow:var(--ring)}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#0b1220; border:none}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(148,163,184,.12); border-radius:20px; padding:18px; box-shadow:0 10px 28px rgba(2,6,23,.35)}
+    .avatar{aspect-ratio:1/1; border-radius:16px; object-fit:cover}
+
+    /* Sections */
+    section{padding:48px 0}
+    h2.section-title{font-size:28px; margin:0 0 18px}
+    p.lead{color:var(--muted); margin:0 0 24px}
+
+    /* About */
+    .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(148,163,184,.12); border-radius:16px; padding:18px}
+
+    /* Skills */
+    .chips{display:flex; flex-wrap:wrap; gap:10px}
+    .chip{padding:8px 12px; border-radius:999px; border:1px solid rgba(148,163,184,.2); color:var(--text); background:rgba(17,24,39,.55)}
+
+    /* Timeline */
+    .timeline{display:grid; gap:12px}
+    .tl-item{display:grid; grid-template-columns:140px 1fr; gap:16px; align-items:start}
+    .tl-year{color:var(--brand); font-weight:700}
+    .tl-card{padding:14px 16px; border-radius:12px; background:var(--surface); border:1px solid rgba(148,163,184,.12)}
+    .muted{color:var(--muted)}
+
+    /* Projects */
+    .grid{display:grid; grid-template-columns:repeat( auto-fit, minmax(260px, 1fr) ); gap:16px}
+    .project{background:var(--surface); border:1px solid rgba(148,163,184,.12); border-radius:14px; padding:16px}
+    .project h3{margin:0 0 8px}
+    .project .meta{font-size:13px; color:var(--muted); margin-bottom:10px}
+
+    /* Contact */
+    .contact{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+    .contact a{display:inline-flex; gap:10px; align-items:center}
+    .link-btn{display:inline-flex; gap:10px; align-items:center; padding:10px 14px; border-radius:12px; border:1px solid rgba(148,163,184,.18); background:rgba(17,24,39,.55)}
+    .link-btn:hover{box-shadow:var(--ring)}
+
+    footer{padding:28px 0; color:var(--muted); border-top:1px solid rgba(148,163,184,.12)}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr; text-align:center}
+      .hero .cta{justify-content:center}
+      .about-grid{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+      .tl-item{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo"><span>SY</span></div>
+        <div>Srivalli Yaraguti</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="container hero">
+      <div>
+        <h1 class="title">Hi, I'm <span class="accent">Srivalli Yaraguti</span> 👋</h1>
+        
+        <div class="cta">
+          <a class="btn primary" href="https://www.linkedin.com/in/srivalli-yaraguti-763895287/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="btn" href="https://github.com/srivalli2995" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="btn" href="#contact">Contact Me</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <!-- Replace src with your image file name (place it next to index.html) -->
+        <img class="avatar" src="SRI.jpg" alt="Srivalli Yaraguti portrait" />
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container about-grid">
+        <div class="card">
+          <h2 class="section-title">About Me</h2>
+          <p class="lead">I'm an ECE undergraduate from Eluru, passionate about building practical solutions in Embedded Systems, IoT, and applied AI. I enjoy taking ideas from concept to prototype—whether that's a line-following robot or smart monitoring systems.</p>
+          <p class="lead">Beyond tech, I value teamwork and clear communication. I'm eager to collaborate on impactful projects and continue learning every day.</p>
+        </div>
+        <div class="card">
+          <h2 class="section-title">Quick Facts</h2>
+          <ul>
+            <li><strong>Location:</strong> Eluru, India</li>
+            <li><strong>Email:</strong> <a href="mailto:valliyaraguti@gmail.com">valliyaraguti@gmail.com</a></li>
+            <li><strong>Phone:</strong> <a href="tel:+916301213388">+91 6301213388</a></li>
+            <li><strong>Interests:</strong> Embedded Systems, IoT, AI for Healthcare</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <p class="lead">Here are the key skills I bring to projects:</p>
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">C (Basics)</span>
+          <span class="chip">Arduino</span>
+          <span class="chip">Raspberry Pi</span>
+          <span class="chip">IoT Prototyping</span>
+          <span class="chip">Version Control (Git)</span>
+          <span class="chip">HTML/CSS (Basics)</span>
+          <span class="chip">Teamwork</span>
+          <span class="chip">Problem Solving</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <div class="container">
+        <h2 class="section-title">Education</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-year">2022–Present</div>
+            <div class="tl-card">
+              <strong>B.Tech, Electronics & Communication Engineering</strong><br/>
+              Mohan Babu University — <span class="muted">CGPA: 8.0</span>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2020–2022</div>
+            <div class="tl-card">
+              <strong>Intermediate</strong> — Sri Chaitanya Junior College<br/>
+              <span class="muted">Percentage: 85.4%</span>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2019–2020</div>
+            <div class="tl-card">
+              <strong>SSC</strong> — Sri Somanatha Greenfields Public School<br/>
+              <span class="muted">Percentage: 77.4%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects & Work -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Projects & Work</h2>
+        <div class="grid">
+          <article class="project">
+            <h3>Line Follower Robot (Arduino)</h3>
+            <div class="meta">Microcontrollers • Embedded C • Sensors</div>
+            <p>Designed and built a line-following robot using IR sensors and motor driver control on Arduino. Tuned PID-like thresholds to improve tracking on curved paths.</p>
+          </article>
+          
+          <article class="project">
+            <h3>IoT-Based Rain Water Harvesting</h3>
+            <div class="meta">Publication — 13/03/2025</div>
+            <p>Published paper on a smart rainwater harvesting system using affordable sensors and IoT connectivity to monitor levels and optimize usage.</p>
+          </article>
+          <article class="project">
+            <h3>Workshop: Raspberry & Arduino</h3>
+            <div class="meta">09/09/2024–21/09/2024</div>
+            <p>Hands-on training covering GPIO, sensors, interfacing, and rapid prototyping with Raspberry Pi and Arduino ecosystems.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <p class="lead">I'm open to internships and collaborations in Embedded Systems, IoT, and AI‑for‑Good.</p>
+        <div class="contact">
+          <div class="card">
+            <p><strong>Email</strong><br><a href="mailto:valliyaraguti@gmail.com">valliyaraguti@gmail.com</a></p>
+            <p><strong>Phone</strong><br><a href="tel:+916301213388">+91 6301213388</a></p>
+            <p><strong>Location</strong><br>Eluru, Andhra Pradesh, India</p>
+          </div>
+          <div class="card">
+            <p>
+              <a class="link-btn" href="https://www.linkedin.com/in/srivalli-yaraguti-763895287/" target="_blank" rel="noreferrer">🔗 LinkedIn</a>
+            </p>
+            <p>
+              <a class="link-btn" href="https://github.com/srivalli2995" target="_blank" rel="noreferrer">💻 GitHub</a>
+            </p>
+            <p>
+              <a class="link-btn" href="#home">⬆️ Back to top</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Srivalli Yaraguti • Built with ❤️</div>
+  </footer>
+
+  <script>
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll for in-page links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if(id.length > 1){
+          e.preventDefault();
+          document.querySelector(id).scrollIntoView({behavior:'smooth'});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
